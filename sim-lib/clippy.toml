@@ -1,0 +1,4 @@
+# Clippy linter customisation settings
+too-many-arguments-threshold = 8 # Maximum amount of parameters per method
+cognitive-complexity-threshold = 10 # Maximum cyclomatic complexity
+too-many-lines-threshold = 150 # Maximum method length

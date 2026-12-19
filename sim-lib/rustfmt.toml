@@ -1,0 +1,4 @@
+# Formatting options for rustfmt
+max_width = 150 # Max line length
+tab_spaces = 2 # Tab width(in spaces)
+

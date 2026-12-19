@@ -1,0 +1,54 @@
+stages:
+  - build
+  - test
+
+rs-build:
+  stage: build
+  image: "rust:latest"
+  script:
+    - cd sim-lib
+    - cargo install wasm-pack
+    - wasm-pack build --target web
+  artifacts:
+    paths:
+      - "sim-lib/pkg/"
+
+npm-build:
+  stage: build
+  image: node:latest
+  needs: 
+    - rs-build
+  script:
+    - cd web-ui
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - "web-ui/build/"
+
+
+rs-test:
+  stage: test
+  image: "rust:latest"
+  dependencies:
+    - rs-build
+  script:
+    - cd sim-lib
+    - rustc --version && cargo --version
+    - cargo test --workspace --verbose
+
+
+npm-test:
+  stage: test
+  image: node:latest
+  script:
+    - cd web-ui
+    - npm ci
+    - npx vitest run --reporter=default --reporter=junit --outputFile=junit-report.xml --passWithNoTests
+  artifacts:
+    paths:
+      - web-ui/junit-report.xml
+    reports:
+      junit :
+        - web-ui/junit-report.xml
+
