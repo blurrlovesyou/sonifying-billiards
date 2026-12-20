@@ -8,9 +8,9 @@ Built by Group 14B for the TU Delft CSE2000 Software Project (2026), for a clien
 
 > This is a personal copy of the team's project, not the original repository. The original lived on TU Delft's GitLab, which is being decommissioned, so Daniël Voronkov, one of the five authors, keeps a copy here for archival and portfolio purposes. The project is the work of the whole team; see [Team](#team).
 
-<!-- Live demo: uncomment once deployed and add your URL.
-[Live demo](https://YOUR-SITE.pages.dev)
--->
+Live webpage, try it for yourself...:
+
+https://billiards.dvoronkov.com
 
 ## Screenshots
 
